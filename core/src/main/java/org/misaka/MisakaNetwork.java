@@ -19,7 +19,7 @@ import static org.misaka.api.common.registries.MisakaNetworkRegistries.PACKET_TY
 @Mod(MisakaNetwork.MOD_ID)
 public final class MisakaNetwork {
     private static final Logger LOGGER = LogUtils.getLogger();
-    public static final ScheduledExecutorService executorService = Executors.newSingleThreadScheduledExecutor();
+    public static final ScheduledExecutorService EXECUTOR_SERVICE = Executors.newSingleThreadScheduledExecutor();
     public static final String MOD_ID = "misaka_network";
 
     public MisakaNetwork(IEventBus modEventBus) {
@@ -41,15 +41,15 @@ public final class MisakaNetwork {
     }
 
     public static void shutdownExecutorService() {
-        executorService.shutdown();
+        EXECUTOR_SERVICE.shutdown();
         try {
-            if (!executorService.awaitTermination(5, TimeUnit.SECONDS)) {
+            if (!EXECUTOR_SERVICE.awaitTermination(5, TimeUnit.SECONDS)) {
                 LOGGER.warn("ExecutorService did not terminate in 5 seconds. Forcing shutdown.");
-                executorService.shutdownNow();
+                EXECUTOR_SERVICE.shutdownNow();
             }
         } catch (InterruptedException e) {
             LOGGER.error("Interrupted while waiting for ExecutorService to terminate. Forcing shutdown.");
-            executorService.shutdownNow();
+            EXECUTOR_SERVICE.shutdownNow();
             Thread.currentThread().interrupt();
         }
     }

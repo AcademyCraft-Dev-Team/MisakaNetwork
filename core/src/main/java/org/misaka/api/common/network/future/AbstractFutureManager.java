@@ -38,7 +38,7 @@ public abstract class AbstractFutureManager {
     }
 
     protected AbstractFutureManager() {
-        MisakaNetwork.executorService.scheduleAtFixedRate(this::cleanupTimedOutFutures, 1, 1, TimeUnit.SECONDS);
+        MisakaNetwork.EXECUTOR_SERVICE.scheduleAtFixedRate(this::cleanupTimedOutFutures, 1, 1, TimeUnit.SECONDS);
     }
 
     public void clear() {

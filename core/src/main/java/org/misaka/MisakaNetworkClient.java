@@ -16,7 +16,7 @@ import org.slf4j.Logger;
 
 import static org.misaka.MisakaNetwork.shutdownExecutorService;
 
-@EventBusSubscriber(modid = MisakaNetwork.MOD_ID, value = Dist.CLIENT)
+@EventBusSubscriber(value = Dist.CLIENT)
 public final class MisakaNetworkClient {
     @Nullable
     public static Connection connection;

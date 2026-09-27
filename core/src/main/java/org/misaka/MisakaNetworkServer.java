@@ -5,7 +5,6 @@ import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.network.Connection;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.ServerGamePacketListenerImpl;
-import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.server.ServerStoppingEvent;
@@ -17,7 +16,7 @@ import org.slf4j.Logger;
 
 import static org.misaka.MisakaNetwork.shutdownExecutorService;
 
-@EventBusSubscriber(modid = MisakaNetwork.MOD_ID, value = Dist.DEDICATED_SERVER)
+@EventBusSubscriber
 public final class MisakaNetworkServer {
     public static final NetworkManager NETWORK_MANAGER = new NetworkManager();
     public static final FutureManagerServer FUTURE_MANAGER = new FutureManagerServer();
