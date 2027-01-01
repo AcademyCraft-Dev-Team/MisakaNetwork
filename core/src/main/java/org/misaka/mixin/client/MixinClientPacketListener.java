@@ -19,6 +19,7 @@ public abstract class MixinClientPacketListener {
 
     @Inject(method = "<init>", at = @At("TAIL"))
     private void onInit(CallbackInfo info) {
+        MisakaNetworkClient.FUTURE_MANAGER.cancelPending();
         MisakaNetworkClient.connection = getConnection();
     }
 }

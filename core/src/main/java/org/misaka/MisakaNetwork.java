@@ -7,6 +7,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.registries.NewRegistryEvent;
 import org.misaka.api.common.network.NetworkSystem;
+import org.misaka.api.common.network.packet.ClientboundBatch;
 import org.misaka.internal.common.network.PacketTypes;
 import org.slf4j.Logger;
 
@@ -19,10 +20,12 @@ import static org.misaka.api.common.registries.MisakaNetworkRegistries.PACKET_TY
 @Mod(MisakaNetwork.MOD_ID)
 public final class MisakaNetwork {
     private static final Logger LOGGER = LogUtils.getLogger();
-    public static final ScheduledExecutorService EXECUTOR_SERVICE = Executors.newSingleThreadScheduledExecutor();
+    public static final ScheduledExecutorService EXECUTOR_SERVICE = Executors.newSingleThreadScheduledExecutor(
+            Thread.ofPlatform().daemon().name("MisakaNetwork timeouts").factory());
     public static final String MOD_ID = "misaka_network";
 
     public MisakaNetwork(IEventBus modEventBus) {
+        ClientboundBatch.CHANNEL.register(modEventBus);
         PacketTypes.PACKET_TYPES.register(modEventBus);
         modEventBus.addListener(MisakaNetwork::onNewRegistry);
         modEventBus.addListener(MisakaNetwork::onCommonSetup);

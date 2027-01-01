@@ -2,10 +2,21 @@ plugins {
     id 'java-library'
     id 'maven-publish'
     id 'idea'
-    id 'net.neoforged.moddev' version '2.0.147'
+    id 'net.neoforged.moddev' version '2.0.148' apply false
+}
+
+dependencies {
+    testImplementation platform("org.junit:junit-bom:6.1.3")
+    testImplementation "org.junit.jupiter:junit-jupiter"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+}
+
+test {
+    useJUnitPlatform()
 }
 
 repositories {
+    mavenCentral()
     mavenLocal()
     maven {
         name = "AC Dev Team's maven"
@@ -17,13 +28,21 @@ repositories {
     }
 }
 
+apply plugin: 'net.neoforged.moddev'
+
 base {
     version = mod_version
     group = mod_group_id
     archivesName = "misaka-network"
 }
 
+[configurations.apiElements, configurations.runtimeElements].each {
+    it.outgoing.capability("${project.group}:misaka-network:${project.version}")
+    it.outgoing.capability("${project.group}:${project.name}:${project.version}")
+}
+
 java {
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
     withSourcesJar()
     withJavadocJar()
 }
@@ -46,6 +65,10 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
 }
 
 sourceSets {
+    test {
+        compileClasspath += sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.runtimeClasspath
+    }
     main {
         resources.srcDir generateModMetadata
     }
@@ -79,6 +102,18 @@ neoForge {
             sourceSet(sourceSets.main)
         }
     }
+}
+
+tasks.register("transportBenchmark", JavaExec) {
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "org.misaka.api.common.network.packet.TransportBenchmark"
+    jvmArgs "-Xms256m", "-Xmx256m", "-XX:ActiveProcessorCount=2", "-Xbatch"
+}
+
+tasks.register("listenerBenchmark", JavaExec) {
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = "org.misaka.api.common.network.ListenerBenchmark"
+    jvmArgs "-Xms256m", "-Xmx256m", "-XX:ActiveProcessorCount=2", "-Xbatch"
 }
 
 publishing {
